@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: finora-ai-backend
+    env: node
+    region: singapore
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # Set the rest manually in Render dashboard:
+      # SUPABASE_URL, SUPABASE_SERVICE_KEY, JWT_SECRET,
+      # GEMINI_API_KEY, TELEGRAM_BOT_TOKEN, CLIENT_URL
